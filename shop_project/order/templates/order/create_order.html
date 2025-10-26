@@ -1,0 +1,16 @@
+{% extends 'base.html' %} {% load crispy_forms_tags %} {% block title %}Add /
+Edit Order{% endblock %} {% block content %}
+<div class="card shadow-sm p-4">
+  <h4 class="mb-3 text-center">
+    {% if form.instance.pk %}Edit Order{% else %}Add New Order{% endif %}
+  </h4>
+
+  <form method="post">
+    {% csrf_token %} {{ form|crispy }}
+    <div class="text-center">
+      <button type="submit" class="btn btn-success mt-3">Save</button>
+      <a href="{% url 'order_list' %}" class="btn btn-secondary mt-3">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
